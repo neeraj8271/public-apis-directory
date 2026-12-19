@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public APIs Directory — 2,700+ Free APIs &amp; MCP Servers</title>
+  <meta name="description" content="Searchable, filterable directory of 2,700+ free public APIs and MCP servers curated from public-apis/public-apis." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">{ }</div>
+        <div>
+          <h1>Public APIs Directory</h1>
+          <p class="subtitle" id="statsLine">Loading directory…</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <nav class="tabs" role="tablist" aria-label="Directory sections">
+          <button class="tab active" id="tabApis" role="tab" aria-selected="true" data-tab="apis">Public APIs</button>
+          <button class="tab" id="tabMcp" role="tab" aria-selected="false" data-tab="mcp">MCP Servers</button>
+        </nav>
+        <button class="btn btn-ghost" id="randomBtn" title="Open a random API from current results">Random API</button>
+        <button class="btn btn-ghost" id="themeToggle" title="Toggle dark/light theme" aria-label="Toggle theme">☀️</button>
+        <a class="btn btn-outline" href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Categories</h2>
+        <span class="badge" id="catCount">51</span>
+      </div>
+      <input type="search" id="catSearch" class="input input-sm" placeholder="Filter categories…" aria-label="Filter categories" />
+      <ul class="cat-list" id="categoryList"></ul>
+    </aside>
+
+    <section class="content">
+      <div class="controls-card">
+        <div class="search-row">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="searchInput" class="input search-input" placeholder="Search APIs by name, description, or category…" aria-label="Search APIs" />
+          </div>
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button class="btn btn-sm active" id="viewCards" data-view="cards">Cards</button>
+            <button class="btn btn-sm" id="viewTable" data-view="table">Table</button>
+          </div>
+        </div>
+
+        <div class="filters-row" id="apiFilters">
+          <label class="filter-field">
+            <span>Category</span>
+            <select id="categorySelect" class="select"></select>
+          </label>
+          <label class="filter-field">
+            <span>Auth</span>
+            <select id="authSelect" class="select">
+              <option value="ALL">All Auth Types</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>HTTPS</span>
+            <select id="httpsSelect" class="select">
+              <option value="ALL">Any</option>
+              <option value="Yes">HTTPS Only</option>
+              <option value="No">HTTP Only</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>CORS</span>
+            <select id="corsSelect" class="select">
+              <option value="ALL">Any</option>
+              <option value="Yes">CORS: Yes</option>
+              <option value="No">CORS: No</option>
+              <option value="Unknown">CORS: Unknown</option>
+            </select>
+          </label>
+          <button class="btn btn-ghost btn-sm reset-btn" id="resetFilters">Reset</button>
+        </div>
+
+        <div class="filters-row hidden" id="mcpFilters">
+          <label class="filter-field">
+            <span>Auth</span>
+            <select id="mcpAuthSelect" class="select">
+              <option value="ALL">All Auth Types</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Transport</span>
+            <select id="mcpTransportSelect" class="select">
+              <option value="ALL">All Transports</option>
+              <option value="HTTP">HTTP</option>
+              <option value="stdio">stdio</option>
+            </select>
+          </label>
+          <button class="btn btn-ghost btn-sm reset-btn" id="resetMcpFilters">Reset</button>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="resultsCount">Loading…</span>
+        <span id="activeFilterSummary" class="muted"></span>
+      </div>
+
+      <div id="resultsContainer" class="cards-grid"></div>
+
+      <div class="pagination" id="pagination"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Data sourced from <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener noreferrer">public-apis/public-apis</a> (MIT License).</span>
+      <span class="muted">Static web directory · Zero backend required</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
